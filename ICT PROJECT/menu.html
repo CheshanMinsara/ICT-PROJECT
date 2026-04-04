@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - The Hungry Fork Restaurant</title>
+    <link rel="stylesheet" href="style1.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #bc9667 0%, #a0845f 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 100px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin: 0;
+            padding: 0;
+            word-break: break-word;
+            line-height: 1.3;
+            max-width: 100%;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 10px 0 0 0;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #bc9667;
+            background: white;
+            color: #bc9667;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #bc9667;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #bc9667;
+            color: white;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, auto));
+            gap: 1.5rem;
+            margin-bottom: 60px;
+        }
+
+        .menu-container .box {
+            position: relative;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0.5rem;
+            box-shadow: 2px 2px 10px 14px rgb(14 55 54 / 15%);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-container .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-container img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            object-position: center;
+            padding: 20px;
+            background: #f1f1f1;
+            border-radius: 0.5rem;
+        }
+
+        .menu-container .box h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0.5rem;
+            color: #333;
+        }
+
+        .menu-container .box .content {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+
+        .menu-container .box .content span {
+            padding: 0 1rem;
+            color: var(--bg-color);
+            background: var(--main-color);
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .add-to-cart-btn {
+            border: 2px solid var(--main-color);
+            padding: 0 1rem;
+            color: var(--text-color);
+            border-radius: 4px;
+            text-transform: uppercase;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s all linear;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--main-color);
+            color: var(--bg-color);
+        }
+
+        .menu-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            color: #bc9667;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--navbar-->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo1.png" alt="">
+        </a>
+        <!--Menu Icon-->
+        <i class='bx  bx-menu'></i>
+        <!--Link-->
+        <ul class="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!--icon-->
+        <div class="header-icon">
+            <a href="payment.html" style="text-decoration:none; position: relative;"><i class='bx  bx-cart'
+                    style='color: #fff'></i><span id="cart-count">0</span></a>
+            <i class='bx  bx-search' style='color: #fff' id="search-icon"></i>
+        </div>
+        <!--Search Box-->
+        <div class="search-box">
+            <input type="search" placeholder="Search here........">
+        </div>
+    </header>
+
+    <!--Page Header-->
+    <div class="page-header">
+        <h1>Our Menu</h1>
+        <p>Discover our delicious selection of freshly prepared dishes</p>
+    </div>
+
+    <!--Main Content-->
+    <div class="content-section">
+        <!--Filter Buttons-->
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filterMenu('all')">All Items</button>
+            <button class="filter-btn" onclick="filterMenu('Breakfast')">Breakfast</button>
+            <button class="filter-btn" onclick="filterMenu('Lunch')">Lunch</button>
+            <button class="filter-btn" onclick="filterMenu('Dinner')">Dinner</button>
+            <button class="filter-btn" onclick="filterMenu('Fast Food')">Fast Food</button>
+        </div>
+
+        <!--Menu Items Container-->
+        <div class="menu-container" id="menu-container">
+            <!-- Items will be loaded dynamically via JS -->
+        </div>
+
+        <!--Stats Section-->
+        <div class="menu-stats">
+            <div class="stat-card">
+                <h3 id="total-items">16</h3>
+                <p>Delicious Items</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="total-categories">7</h3>
+                <p>Categories</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="avg-price">650</h3>
+                <p>Average Price (LKR)</p>
+            </div>
+        </div>
+
+        <!--CTA Section-->
+        <div style="text-align: center; margin-top: 40px;">
+            <h2 style="margin-bottom: 20px;">Ready to Order?</h2>
+            <p style="font-size: 16px; color: #666; margin-bottom: 20px;">
+                Select your favorite dishes and proceed to checkout
+            </p>
+            <a href="payment.html" style="
+                display: inline-block;
+                background: linear-gradient(135deg, #bc9667 0%, #a0845f 100%);
+                color: white;
+                padding: 15px 40px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-weight: 600;
+                transition: transform 0.2s;
+            " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                View Cart
+            </a>
+        </div>
+    </div>
+
+    <!--Footer section-->
+    <section class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>The Hungry Fork</h3>
+                <p>Experience the perfect blend of taste, quality, and hospitality.</p>
+                <div class="social">
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-youtube'></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p><i class='bx bxs-map'></i> 80/c, Newhouse, Labuduwa, Galle</p>
+                <p><i class='bx bxs-phone-call'></i> +94 701124958</p>
+                <p><i class='bx bxs-envelope'></i> dhansini789@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Opening Hours</h3>
+                <p>Monday - Friday: 9am - 10pm</p>
+                <p>Saturday - Sunday: 10am - 11pm</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="copyright">
+        <p>&#169; The Hungry Fork Restaurant All Right Reserved.</p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js?v=2"></script>
+    <script>
+        let allProducts = [];
+        let currentFilter = 'all';
+
+        // Load menu items
+        async function loadMenu() {
+            try {
+                const response = await fetch('backend/get_products.php');
+                allProducts = await response.json();
+                
+                // Check for errors
+                if (allProducts.error) {
+                    document.getElementById('menu-container').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: red;"><h3>Error Loading Menu</h3><p>Could not connect to the backend.</p><p>Please ensure database is set up.</p></div>';
+                    return;
+                }
+                
+                displayMenu(allProducts);
+                updateStats();
+                updateCartCount();
+            } catch (error) {
+                console.error('Error loading menu:', error);
+                document.getElementById('menu-container').innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: red;"><h3>Error Loading Menu</h3><p>' + error.message + '</p></div>';
+            }
+        }
+
+        // Update cart count on page load
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function displayMenu(products) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+
+            if (products.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #999;">No items found in this category</div>';
+                return;
+            }
+
+            products.forEach(product => {
+                const box = document.createElement('div');
+                box.className = 'box';
+                box.innerHTML = `
+                    <img src="${product.image_url || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23bc9667" width="100" height="100"/><text x="50" y="50" font-size="40" text-anchor="middle" dy="0.3em" fill="white">🍽</text></svg>'}" alt="${product.name}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23bc9667%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 font-size=%2240%22 text-anchor=%22middle%22 dy=%220.3em%22 fill=%22white%22>🍽</text></svg>'">
+                    <h3>${product.name}</h3>
+                    <div class="content">
+                        <span>Rs.${parseFloat(product.price).toFixed(2)}/=</span>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price})">Add To Cart</button>
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function filterMenu(category) {
+            currentFilter = category;
+            
+            // Update active button - find button with matching text
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                // Check if this button matches the category being selected
+                const btnCategory = btn.textContent.trim();
+                if ((category === 'all' && btnCategory === 'All Items') || btnCategory === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            console.log('Filtering by category:', category);
+            console.log('All products:', allProducts);
+
+            // Filter products
+            if (category === 'all') {
+                console.log('Showing all products:', allProducts.length);
+                displayMenu(allProducts);
+            } else {
+                const filtered = allProducts.filter(p => {
+                    console.log('Checking product:', p.name, 'Category:', p.category, 'Match:', p.category === category);
+                    return p.category === category;
+                });
+                console.log('Filtered results:', filtered.length, 'items');
+                displayMenu(filtered);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('total-items').textContent = allProducts.length;
+            
+            const categories = new Set(allProducts.map(p => p.category));
+            document.getElementById('total-categories').textContent = categories.size;
+            
+            const avgPrice = Math.round(allProducts.reduce((sum, p) => sum + p.price, 0) / allProducts.length);
+            document.getElementById('avg-price').textContent = avgPrice;
+        }
+
+        function addToCart(productId, productName, productPrice) {
+            // Check if user is logged in
+            checkAuthStatus().then(authStatus => {
+                if (!authStatus.logged_in) {
+                    alert('You must be logged in to add items to cart. Please log in or register.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                // Get existing cart or create new one
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // Check if item already in cart
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        id: productId,
+                        name: productName,
+                        price: productPrice,
+                        quantity: 1
+                    });
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update cart count
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('cart-count').textContent = totalItems;
+                
+                // Show feedback
+                showNotification(productName + " added to cart!");
+            });
+        }
+
+        function showNotification(message) {
+            let container = document.getElementById('notification-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'notification-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'notification-toast';
+            toast.innerText = message;
+
+            container.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.5s ease-out forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+
+        // Load menu on page load
+        window.addEventListener('DOMContentLoaded', loadMenu);
+    </script>
+</body>
+
+</html>

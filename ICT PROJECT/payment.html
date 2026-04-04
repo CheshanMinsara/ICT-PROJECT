@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - The Hungry Fork</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9;
+        }
+
+        .payment-container {
+            max-width: 1000px;
+            margin: 120px auto 40px;
+            padding: 40px;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .order-summary {
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid var(--main-color);
+            color: var(--main-color);
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .form-group input {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--main-color);
+            outline: none;
+        }
+
+        .bt-pay {
+            background-color: var(--main-color);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .bt-pay:hover {
+            background-color: #a38156;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+                margin: 100px 20px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo1.png" alt="">
+        </a>
+        <ul class="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#Menu">Menu</a></li>
+        </ul>
+    </header>
+
+    <div class="payment-container">
+        <!-- Left Column: Order Summary -->
+        <div>
+            <h2>Order Summary</h2>
+            <div id="order-items" class="order-summary"></div>
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="total-amount">Rs. 0</span>
+            </div>
+        </div>
+
+        <!-- Right Column: Customer Information Form -->
+        <div>
+            <h2>Customer Information</h2>
+            <form id="payment-form" class="payment-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone *</label>
+                    <input type="tel" id="phone" required placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <input type="text" id="address" required placeholder="Enter your address">
+                </div>
+
+                <!-- Payment Method Toggle -->
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <label style="font-weight: normal;"><input type="radio" name="payment_method" value="cash"
+                                checked onclick="togglePayment('cash')"> Cash on Delivery</label>
+                        <label style="font-weight: normal;"><input type="radio" name="payment_method" value="card"
+                                onclick="togglePayment('card')"> Card Payment</label>
+                    </div>
+                </div>
+
+                <!-- Card Details (Hidden by default) -->
+                <div id="card-details"
+                    style="display: none; flex-direction: column; gap: 15px; border-top: 1px solid #ddd; padding-top: 15px;">
+                    <div class="form-group">
+                        <label for="card">Card Number</label>
+                        <input type="text" id="card" placeholder="1234 5678 1234 5678">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="expiry">Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="bt-pay" id="pay-btn">Place Order (Cash On Delivery)</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const orderItemsDiv = document.getElementById('order-items');
+        const totalAmountSpan = document.getElementById('total-amount');
+        
+        // Check if user is logged in on page load
+        async function checkLoginStatus() {
+            const authStatus = await checkAuthStatus();
+            if (!authStatus.logged_in) {
+                // User not logged in, show message and redirect
+                const container = document.querySelector('.payment-container');
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+                        <h2 style="color: #bc9667; margin-bottom: 20px;">Login Required</h2>
+                        <p style="color: #666; font-size: 16px; margin-bottom: 30px;">
+                            You must be logged in to place an order.
+                        </p>
+                        <div style="display: flex; gap: 15px; justify-content: center;">
+                            <a href="login.html" style="
+                                display: inline-block;
+                                background: #bc9667;
+                                color: white;
+                                padding: 12px 30px;
+                                text-decoration: none;
+                                border-radius: 5px;
+                                font-weight: 600;
+                                transition: background 0.3s;
+                            " onmouseover="this.style.background='#a0845f'" onmouseout="this.style.background='#bc9667'">
+                                Login
+                            </a>
+                            <a href="register.html" style="
+                                display: inline-block;
+                                background: #667eea;
+                                color: white;
+                                padding: 12px 30px;
+                                text-decoration: none;
+                                border-radius: 5px;
+                                font-weight: 600;
+                                transition: background 0.3s;
+                            " onmouseover="this.style.background='#5568d3'" onmouseout="this.style.background='#667eea'">
+                                Register
+                            </a>
+                            <a href="index.html" style="
+                                display: inline-block;
+                                background: #666;
+                                color: white;
+                                padding: 12px 30px;
+                                text-decoration: none;
+                                border-radius: 5px;
+                                font-weight: 600;
+                                transition: background 0.3s;
+                            " onmouseover="this.style.background='#555'" onmouseout="this.style.background='#666'">
+                                Back to Home
+                            </a>
+                        </div>
+                    </div>
+                `;
+                // Hide the header if present
+                const header = document.querySelector('header');
+                if (header) {
+                    header.style.display = 'none';
+                }
+                return false;
+            }
+            return true;
+        }
+        
+        // Check login status on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            const isLoggedIn = await checkLoginStatus();
+            if (isLoggedIn) {
+                renderCart();
+                updateAuthLinks();
+            }
+        });
+
+        function renderCart() {
+            let totalAmount = 0;
+            orderItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                orderItemsDiv.innerHTML = '<p>Your cart is empty.</p>';
+                document.getElementById('pay-btn').disabled = true;
+                totalAmountSpan.innerText = 'Rs. 0';
+            } else {
+                document.getElementById('pay-btn').disabled = false;
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    totalAmount += itemTotal;
+                    orderItemsDiv.innerHTML += `
+                        <div class="order-item">
+                            <span>${item.name} x ${item.quantity}</span>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span>Rs.${itemTotal}</span>
+                                <i class='bx bxs-trash' style="cursor: pointer; color: red;" onclick="removeItem(${index})"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+                totalAmountSpan.innerText = 'Rs.' + totalAmount;
+            }
+            return totalAmount;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        renderCart();
+
+        function togglePayment(method) {
+            const cardDetails = document.getElementById('card-details');
+            const btn = document.getElementById('pay-btn');
+
+            if (method === 'card') {
+                cardDetails.style.display = 'flex';
+                btn.innerText = 'Pay Now (Card)';
+            } else {
+                cardDetails.style.display = 'none';
+                btn.innerText = 'Place Order (Cash On Delivery)';
+            }
+        }
+
+        document.getElementById('payment-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Check login status before submitting order
+            const authStatus = await checkAuthStatus();
+            if (!authStatus.logged_in) {
+                alert('You must be logged in to place an order.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (cart.length === 0) return;
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            const totalAmount = renderCart(); // Get current total
+
+            const orderData = {
+                customer_name: name,
+                email: email,
+                phone: phone,
+                address: address,
+                payment_method: paymentMethod,
+                total_amount: totalAmount,
+                items: cart
+            };
+
+            fetch('backend/place_order.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(orderData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message === "Order placed successfully.") {
+                        alert('Order Placed Successfully! Order ID: ' + data.order_id);
+                        localStorage.removeItem('cart');
+                        window.location.href = 'index.html';
+                    } else {
+                        alert('Order failed: ' + (data.error || data.message));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred. Please try again.');
+                });
+        });
+    </script>
+</body>
+
+</html>

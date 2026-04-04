@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Hungry Fork Restaurant</title>
+    <link rel="stylesheet" href="style1.css?v=3">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, #bc9667 0%, #a0845f 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            margin-top: 100px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin: 0;
+            padding: 0;
+            word-break: break-word;
+            line-height: 1.3;
+            max-width: 100%;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 10px 0 0 0;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .about-grid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 40px;
+            color: #bc9667;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .values-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+
+        .values-section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .values-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .value-item {
+            display: flex;
+            gap: 15px;
+        }
+
+        .value-item i {
+            font-size: 24px;
+            color: #667eea;
+            min-width: 30px;
+        }
+
+        .value-item h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .value-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .team-section {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .team-section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #bc9667 0%, #a0845f 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-list {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--navbar-->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo1.png" alt="">
+        </a>
+        <!--Menu Icon-->
+        <i class='bx  bx-menu'></i>
+        <!--Link-->
+        <ul class="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="customers.html">Customers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!--icon-->
+        <div class="header-icon">
+            <a href="payment.html" style="text-decoration:none; position: relative;"><i class='bx  bx-cart'
+                    style='color: #fff'></i><span id="cart-count">0</span></a>
+            <i class='bx  bx-search' style='color: #fff' id="search-icon"></i>
+        </div>
+        <!--Search Box-->
+        <div class="search-box">
+            <input type="search" placeholder="Search here........">
+        </div>
+    </header>
+
+    <!--Page Header-->
+    <div class="page-header">
+        <h1>About The Hungry Fork</h1>
+        <p>Discover our story, values, and commitment to excellence</p>
+    </div>
+
+    <!--Main Content-->
+    <div class="content-section">
+        <!--Story Section-->
+        <div class="about-grid">
+            <div>
+                <img src="chef.png" alt="Our Chef">
+            </div>
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>At The Hungry Fork Restaurant, we believe that food is more than just a meal – it's an experience. 
+                   Founded with a passion for delicious cuisine and warm hospitality, our restaurant offers a variety 
+                   of carefully crafted dishes that bring people together.</p>
+                <p>We take pride in using the freshest ingredients and traditional recipes, prepared with love and care 
+                   by our skilled chefs. Whether you're joining us for a casual bite or a special celebration, our goal 
+                   is to make every visit memorable.</p>
+                <p>Come, taste the difference, and let us serve you with the excellence you deserve.</p>
+            </div>
+        </div>
+
+        <!--History Section-->
+        <div class="about-grid" style="flex-direction: row-reverse;">
+            <div>
+                <img src="restaurant.png" alt="Our Restaurant" style="max-width: 100%;">
+            </div>
+            <div class="about-text">
+                <h2>A Local Favorite Since 1971</h2>
+                <p>The Hungry Fork has been a cornerstone of the community for over five decades. We've watched the 
+                   city grow and change, but our commitment to quality and service has never wavered.</p>
+                <p>From our family to yours, we put lots of love and careful attention into each item. Our extensive 
+                   menu features everything imaginable at a fine diner – from salads and soups to seafood and steak, 
+                   plus Italian and Greek specialties.</p>
+                <p>All baking is done on the premises, and we pride ourselves on using only the freshest ingredients 
+                   sourced from local suppliers whenever possible.</p>
+            </div>
+        </div>
+
+        <!--Features Section-->
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class='bx bxs-leaf'></i>
+                <h3>Fresh Ingredients</h3>
+                <p>We source the freshest ingredients daily from trusted local suppliers to ensure quality in every dish.</p>
+            </div>
+            <div class="feature-card">
+                <i class='bx bxs-user-check'></i>
+                <h3>Expert Chefs</h3>
+                <p>Our talented culinary team brings years of experience and passion to create unforgettable meals.</p>
+            </div>
+            <div class="feature-card">
+                <i class='bx bxs-heart'></i>
+                <h3>Hospitality First</h3>
+                <p>Exceptional service and a warm welcome await every guest who walks through our doors.</p>
+            </div>
+        </div>
+
+        <!--Values Section-->
+        <div class="values-section">
+            <h2>Our Core Values</h2>
+            <div class="values-list">
+                <div class="value-item">
+                    <i class='bx bxs-check-circle'></i>
+                    <div>
+                        <h4>Quality</h4>
+                        <p>Every dish is prepared with the highest standards and finest ingredients available.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <i class='bx bxs-check-circle'></i>
+                    <div>
+                        <h4>Integrity</h4>
+                        <p>We believe in honest dealings and transparent operations with all our guests and partners.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <i class='bx bxs-check-circle'></i>
+                    <div>
+                        <h4>Innovation</h4>
+                        <p>We continually evolve our menu while respecting traditional culinary techniques.</p>
+                    </div>
+                </div>
+                <div class="value-item">
+                    <i class='bx bxs-check-circle'></i>
+                    <div>
+                        <h4>Community</h4>
+                        <p>We're proud supporters of local initiatives and active members of our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--CTA Section-->
+        <div class="team-section">
+            <h2>Ready to Experience Our Food?</h2>
+            <p style="font-size: 18px; color: #666; margin-bottom: 20px;">
+                Visit us today and discover why The Hungry Fork has been a beloved restaurant for generations.
+            </p>
+            <a href="menu.html" class="cta-button">Explore Our Menu</a>
+            <a href="contact.html" class="cta-button">Get in Touch</a>
+        </div>
+    </div>
+
+    <!--Footer section-->
+    <section class="footer">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>The Hungry Fork</h3>
+                <p>Experience the perfect blend of taste, quality, and hospitality.</p>
+                <div class="social">
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-instagram'></i></a>
+                    <a href="#"><i class='bx bxl-youtube'></i></a>
+                </div>
+            </div>
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p><i class='bx bxs-map'></i> 80/c, Newhouse, Labuduwa, Galle</p>
+                <p><i class='bx bxs-phone-call'></i> +94 701124958</p>
+                <p><i class='bx bxs-envelope'></i> dhansini789@gmail.com</p>
+            </div>
+            <div class="footer-box">
+                <h3>Opening Hours</h3>
+                <p>Monday - Friday: 9am - 10pm</p>
+                <p>Saturday - Sunday: 10am - 11pm</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="copyright">
+        <p>&#169; The Hungry Fork Restaurant All Right Reserved.</p>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
